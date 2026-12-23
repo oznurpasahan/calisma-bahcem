@@ -1,0 +1,76 @@
+{
+  "name": "calisma-bahcem",
+  "productName": "Çalışma Bahçem",
+  "version": "1.0.0",
+  "description": "Pomodoro bahçesi: çalışma, öğrenme, alışkanlık ve bütçe takibi (Windows ve Android)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "apk": "node araclar/apk.js",
+    "test": "node --test \"testler/*.test.js\"",
+    "kurulum": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "world-atlas": "^2.0.2",
+    "world-countries": "^5.1.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "d3-array": "^3.2.5",
+    "d3-geo": "^3.1.2",
+    "flag-icons": "^7.9.0",
+    "topojson-client": "^3.1.0"
+  },
+  "license": "MIT",
+  "author": "Çalışma Bahçem",
+  "build": {
+    "appId": "io.github.calismabahcem",
+    "productName": "Çalışma Bahçem",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "depo.js",
+      "hesap.js",
+      "pdf.js",
+      "src/**/*",
+      "LICENSE",
+      "KAYNAKLAR.md",
+      "!node_modules/flag-icons/flags/1x1/**",
+      "!node_modules/**/*.md"
+    ],
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/ikon.ico",
+      "executableName": "CalismaBahcem"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Bahçem",
+      "artifactName": "Calisma-Bahcem-Kurulum-${version}.exe",
+      "installerLanguages": [
+        "tr_TR",
+        "en_US"
+      ],
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

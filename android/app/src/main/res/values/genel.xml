@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad">Çalışma Bahçem</string>
+    <string name="widget_bugun">Bugün</string>
+    <string name="widget_isler">Yapılacaklar</string>
+    <string name="widget_aliskanlik">Alışkanlıklar</string>
+    <string name="widget_ekle">+ Ekle</string>
+    <string name="widget_bekliyor">Hazırlanıyor. Açılmazsa buraya dokun.</string>
+    <string name="widget_is_yok">Bugün için iş yok. Eklemek için dokun.</string>
+    <string name="widget_aliskanlik_yok">Bugün için alışkanlık yok. Eklemek için dokun.</string>
+    <color name="ikon_zemin">#CFE1C8</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

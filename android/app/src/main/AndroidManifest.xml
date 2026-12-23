@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Sayaç bitişi ve program saatleri tam zamanında gelsin -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Tablette diğer uygulamaların üstünde duran küçük pencereler -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
+
+    <application
+        android:name=".App"
+        android:label="@string/ad"
+        android:icon="@mipmap/ikon"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Tema"
+        tools:ignore="DataExtractionRules">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".SayacServisi" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Pomodoro geri sayımı" />
+        </service>
+        <receiver android:name=".Alarm" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- Ana ekran widget'ları -->
+        <receiver android:name=".Widget$Bugun" android:exported="false" android:label="@string/widget_bugun">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bugun" />
+        </receiver>
+        <receiver android:name=".Widget$Isler" android:exported="false" android:label="@string/widget_isler">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_isler" />
+        </receiver>
+        <receiver android:name=".Widget$Aliskanlik" android:exported="false" android:label="@string/widget_aliskanlik">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_aliskanlik" />
+        </receiver>
+        <service android:name=".WidgetListe" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="io.github.calismabahcem.dosya" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/dosyalar" />
+        </provider>
+    </application>
+</manifest>

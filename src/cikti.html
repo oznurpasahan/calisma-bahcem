@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>Kelime listesi</title>
+  <link rel="stylesheet" href="../node_modules/@fontsource-variable/nunito/index.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #24302c; font: 11.5pt/1.45 'Nunito Variable', 'Segoe UI', sans-serif; }
+    header { display: flex; align-items: center; gap: 12px; border-bottom: 2.5px solid var(--kapak); padding-bottom: 10px; margin-bottom: 6px; }
+    header svg { width: 52px; height: 54px; flex: none; }
+    h1 { font-size: 20pt; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+    header p { margin: 0; color: #56635d; font-size: 10pt; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th { text-align: left; font-size: 9.5pt; color: #56635d; padding: 6px 8px; }
+    td { padding: 8px; border-top: 1px solid #d5ddd8; vertical-align: top; overflow-wrap: anywhere; }
+    tr { break-inside: avoid; }
+    .no { width: 38px; color: #56635d; font-variant-numeric: tabular-nums; }
+    .kelime { font-weight: 750; font-size: 12.5pt; }
+    .ornek { color: #56635d; font-size: 10pt; margin-top: 2px; }
+    .yazmali td { height: 52px; }
+    .yazmali .anlam { border-left: 1px solid #d5ddd8; }
+  </style>
+</head>
+<body>
+  <script src="mevsim.js"></script>
+  <script src="cicekler.js"></script>
+  <script src="cikti.js"></script>
+</body>
+</html>

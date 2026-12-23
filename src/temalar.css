@@ -1,0 +1,39 @@
+/* Mevsim renkleri. Her temada menü, düğme, vurgu ve ana kutu (sahne) ayrı renktir. */
+
+/* Çalışma alanlarının renkleri temayla değişmez, alanlar.js içindedir */
+/* Çam yeşili, kokina kırmızısı, yaldız */
+[data-tema=yilbasi] {
+  --zemin: #FAFAF8; --yan: #2B5C4E; --yan-yazi: #F0F6F2; --yan-secili: #F2C75C; --yan-secili-yazi: #2C3A25;
+  --murekkep: #263631; --soluk: #5B6259; --cizgi: #DCDCD5; --acik: #EDEDE8;
+  --dugme: #B23A48; --dugme-koyu: #952D3A; --vurgu: #D9A03F;
+  --sahne: #F9DEDA; --mola: #DDEBE4; --kagit: #F4E6C9; --kagit-koyu: #E9D5AC; --kurdele: #B23A48; --kurdele-koyu: #8E2B37;
+  --saksi: #B23A48; --saksi-ust: #F2C75C;
+}
+/* Kar mavisi gökyüzü, erik moru, buz turkuazı */
+[data-tema=kis] {
+  --zemin: #FAFAF8; --yan: #415D82; --yan-yazi: #F1F5FB; --yan-secili: #BFE6EA; --yan-secili-yazi: #1F3A4D;
+  --murekkep: #28344A; --soluk: #5D6474; --cizgi: #DCDCD5; --acik: #EDEDE8;
+  --dugme: #8A4F7D; --dugme-koyu: #703E65; --vurgu: #3E9AA8;
+  --sahne: #D9EBF3; --mola: #EFE2EC; --kagit: #E6ECF7; --kagit-koyu: #CFDAEC; --kurdele: #8A4F7D; --kurdele-koyu: #6B3B60;
+}
+/* Kiraz çiçeği pembesi, taze yaprak, açık gök */
+[data-tema=ilkbahar] {
+  --zemin: #FBFCF8; --yan: #F5C6CF; --yan-yazi: #572C39; --yan-secili: #FFFFFF; --yan-secili-yazi: #572C39;
+  --murekkep: #33402F; --soluk: #5E6B59; --cizgi: #E0E6D8; --acik: #EDF3E4;
+  --dugme: #4B7F52; --dugme-koyu: #3A6741; --vurgu: #5B9BD5;
+  --sahne: #DAEDF8; --mola: #FBF0C4; --kagit: #FCE4E8; --kagit-koyu: #F3CBD3; --kurdele: #7DB36F; --kurdele-koyu: #5E9152;
+}
+/* Deniz turkuazı, karpuz, güneş */
+[data-tema=yaz] {
+  --zemin: #F8FCFC; --yan: #1F7480; --yan-yazi: #F0FBFC; --yan-secili: #FFD766; --yan-secili-yazi: #4A3A08;
+  --murekkep: #1F3C42; --soluk: #51696E; --cizgi: #D3E4E5; --acik: #E3F1F1;
+  --dugme: #C5483A; --dugme-koyu: #A6392D; --vurgu: #E8A81F;
+  --sahne: #FFEDB3; --mola: #D5F0EE; --kagit: #FFF3D6; --kagit-koyu: #F8DFA6; --kurdele: #2A9AA8; --kurdele-koyu: #1F7F8C;
+}
+/* Böğürtlen, kızıl yaprak, hardal, zeytin */
+[data-tema=sonbahar] {
+  --zemin: #FAFAF8; --yan: #6E3A4C; --yan-yazi: #FBF1F0; --yan-secili: #EDB95E; --yan-secili-yazi: #43290F;
+  --murekkep: #3A3030; --soluk: #6B5E5C; --cizgi: #DCDCD5; --acik: #EDEDE8;
+  --dugme: #AD4E1D; --dugme-koyu: #8E3E14; --vurgu: #76833A;
+  --sahne: #F8E0B4; --mola: #E3E8CC; --kagit: #EAD7BD; --kagit-koyu: #D9BF9B; --kurdele: #76833A; --kurdele-koyu: #5B662B;
+}

@@ -1,0 +1,49 @@
+/* Mevsim süsleri. Yalnızca Ayarlar'daki süsler açıkken görünür. */
+/* Kar kenarı, süs topları ve kokina dalı. Öbür mevsimlerinkini mevsim-sus.js verir. */
+[data-senlik] {
+  --sus-kenar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='34'%3E%3Cpath d='M0 0H180V14C172 14 170 25 160 25C150 25 151 15 140 15C129 15 130 32 117 32C104 32 106 17 94 17C83 17 84 24 74 24C64 24 65 14 53 14C41 14 43 29 30 29C17 29 14 14 0 14Z' fill='%23fff'/%3E%3Cpath d='M0 14C14 14 17 29 30 29C43 29 41 14 53 14C65 14 64 24 74 24C84 24 83 17 94 17C106 17 104 32 117 32C130 32 129 15 140 15C151 15 150 25 160 25C170 25 172 14 180 14' fill='none' stroke='%23D3E3EA' stroke-width='2'/%3E%3C/svg%3E");
+  --sus-asili: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 86'%3E%3Cpath d='M18 0V30M42 0V48M62 0V20' stroke='%23B98A2E' stroke-width='1.6'/%3E%3Cg%3E%3Ccircle cx='18' cy='42' r='12' fill='%23B23A48'/%3E%3Cpath d='M7 40Q18 47 29 40' stroke='%23F2C75C' stroke-width='3' fill='none'/%3E%3Ccircle cx='42' cy='61' r='13' fill='%232B5C4E'/%3E%3Cpath d='M42 52L44.5 58.5L51 61L44.5 63.5L42 70L39.500 63.5L33 61L39.500 58.5Z' fill='%23F2C75C'/%3E%3Ccircle cx='62' cy='29' r='9' fill='%23E2AE3F'/%3E%3Cpath d='M15 28h6v4h-6zM39 46h6v4h-6zM59 18h6v4h-6z' fill='%238A6A25'/%3E%3C/g%3E%3C/svg%3E");
+  --sus-baslik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M12 13C8 13 8 9 4 10C5 7 1 5 1 2C5 3 6 0 9 3C11 5 13 8 12 13ZM14 13C18 13 18 9 22 10C21 7 25 5 25 2C21 3 20 0 17 3C15 5 13 8 14 13Z' fill='%232F6B41'/%3E%3Ccircle cx='10' cy='14' r='3.4' fill='%23D0303F'/%3E%3Ccircle cx='16' cy='14' r='3.4' fill='%23D0303F'/%3E%3Ccircle cx='13' cy='10' r='3.4' fill='%23B92636'/%3E%3C/svg%3E");
+}
+[data-senlik] #ekran { padding-bottom: 0; }
+
+/* Işık telleri */
+.isiklar { position: absolute; top: 0; left: 0; height: 62px; width: 2640px; }
+.ampul { animation: yanson 3.2s ease-in-out infinite; }
+@keyframes yanson { 50% { opacity: .38; } }
+
+/* Yağan kar */
+.tane { position: absolute; top: -20px; width: var(--boy); height: var(--boy); animation: yag var(--sure) linear var(--gecikme) infinite; }
+@keyframes yag { 50% { transform: translate(34px, 54vh) rotate(120deg); } to { transform: translate(-12px, 108vh) rotate(260deg); } }
+
+/* Yazın kabarcıklar yükselir */
+.tane.cikan { animation-direction: reverse; }
+
+/* Manzara (karlı köy, lale tarlası, deniz, sonbahar korusu): sayfanın en altında durur, yazıların arkasına girmez */
+.koy { flex: none; margin: auto -48px 0; padding-top: 40px; box-sizing: content-box; height: 150px; }
+@media (max-width: 960px) { .koy { margin-inline: -28px; } }
+
+/* Ana kutunun üstünde kar, köşesinde süs topları */
+[data-senlik] .ana-kart { position: relative; padding-top: 44px; }
+[data-senlik] .ana-kart::before {
+  content: ''; position: absolute; inset: -7px 0 auto; height: 34px; border-radius: 14px 14px 0 0; pointer-events: none;
+  background: var(--sus-kenar) repeat-x;
+}
+[data-senlik] .ana-kart::after {
+  content: ''; position: absolute; top: -4px; right: 18px; width: 74px; height: 86px; pointer-events: none;
+  background: var(--sus-asili) no-repeat;
+}
+
+/* Başlıklarda kokina dalı, şeker çubuğu ölçekler */
+[data-senlik] .kart:not(.ana-kart, .buket-kart) > h2:first-child::before {
+  content: ''; display: inline-block; width: 26px; height: 20px; margin-right: 8px; vertical-align: -3px;
+  background: var(--sus-baslik) no-repeat;
+}
+[data-senlik=yilbasi] .olcek i { background: repeating-linear-gradient(115deg, var(--renk, var(--dugme)) 0 9px, color-mix(in srgb, var(--renk, var(--dugme)) 45%, #fff) 9px 15px); }
+
+/* Yılbaşına geri sayım */
+.sayim { display: flex; align-items: center; gap: 22px; background: var(--dugme); color: #fff; border-radius: var(--kose-buyuk); padding: 18px 26px; }
+.sayim svg { width: 92px; flex: none; }
+.sayim strong { display: block; font-size: 1.45rem; font-weight: 750; line-height: 1.25; }
+
+@media (prefers-reduced-motion: reduce) { .tane { display: none; } }

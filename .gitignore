@@ -1,0 +1,21 @@
+node_modules/
+dist/
+
+# Kişisel kayıtlar ve bağlantılar: hiçbir zaman yüklenmez
+veriler/
+veriler.json
+yedek-*.json
+baglanti.json
+esitleme-ayar.json
+oturum.*
+
+# Android: imza gizlidir, ötekiler derlemede oluşur
+android/imza.*
+*.jks
+*.keystore
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+*.apk

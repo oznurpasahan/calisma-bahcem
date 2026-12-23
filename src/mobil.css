@@ -1,0 +1,91 @@
+/* Telefon ve tablet düzeni.
+   640px ve altı: menü altta (telefon). Menünün ve bahçenin düzeni gazete.css dosyasında.
+   Dokunmatik ekranda düğmeler en az 44px olur. */
+dialog { border: 0; padding: 0; color: var(--murekkep); background: var(--zemin); }
+dialog::backdrop { background: #14201b80; }
+
+/* Ayarlar > Görünüm boyutu: yazılar kök yazı boyundan, şekiller --sekil değerinden büyür */
+nav svg, #diger svg, .hap svg, .koleksiyon svg, .aliskanlik svg, .aliskanlik-satir svg, .kapak svg, .kapak-mini, .cicek-sec span, .simge, .fidan, .buket-kart > svg,
+.temalar .cicekler svg, .bayrak, .sayim svg, .boyut-ornek svg, input[type=checkbox] { zoom: var(--sekil, 1); }
+.boyut { flex-wrap: nowrap; }
+.boyut .dugme { min-width: 52px; font-size: 1.3rem; line-height: 1; padding: 8px; }
+.boyut .sayi { min-width: 3.4em; text-align: center; font-weight: 700; }
+.boyut-ornek svg { width: 40px; height: 42px; }
+
+/* Parmakla kullanım */
+@media (pointer: coarse) {
+  .dugme, .dugme.kucuk, input:not([type=checkbox], [type=radio]), select, .hap span, .oneriler button, #yer-sonuc button { min-height: 44px; }
+  .oneriler button { padding-inline: 12px; }
+  .oneriler .madde button { min-height: 38px; }
+  .simge { width: 44px; height: 44px; }
+  .aliskanlik { min-height: 54px; }
+  .cicek-sec span { width: 48px; height: 48px; }
+  details > summary { padding: 12px 0; }
+  input[type=checkbox] { width: 24px; height: 24px; }
+  label.satir { min-height: 44px; }
+  .metin { line-height: 2.1; }
+  .metin button { padding: 3px 0; }
+  .kapak:hover { translate: none; }
+}
+
+/* Telefon: menü altta */
+@media (max-width: 640px) {
+  :root { --bosluk: 30px; }
+  html, body { height: 100dvh; }
+  #ekran { padding: 24px 18px 32px; }
+  h1 { font-size: 1.65rem; }
+  .ana-kart { padding: 22px 18px; }
+  .ozet { gap: 14px 30px; }
+  .ozet strong { font-size: 1.4rem; }
+  .ust > .dugme { flex: 1; }
+  #haber { left: 18px; right: 18px; bottom: calc(86px + env(safe-area-inset-bottom)); max-width: none; }
+  [data-klavye] body #haber { bottom: 14px !important; }
+  body:has(.sayac-ozet:not(:empty)):not(:has([data-ekran=pomodoro][aria-current])) #haber { bottom: calc(126px + env(safe-area-inset-bottom)); }
+  #f-hesap .alan, #f-hesap .dugme { flex: 1 1 100%; }
+
+  .buket-kart > svg { max-width: 250px; }
+  .raf { grid-template-columns: repeat(auto-fill, minmax(calc(92px * var(--sekil, 1)), 1fr)); }
+  .saat { font-size: min(4.8rem, 24vw); }
+  .defter-raf { grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+  .kapak { padding: 14px 10px 12px 24px; }
+  .kapak svg { width: 58px; }
+  .temalar { grid-template-columns: 1fr 1fr; }
+  .koleksiyon { grid-template-columns: repeat(auto-fill, minmax(calc(92px * var(--sekil, 1)), 1fr)); }
+  .bahce-yil { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .hafta-ozet { grid-template-columns: 1fr; justify-items: center; }
+  .hafta-ozet > svg { max-width: 170px; }
+  .aliskanlik { flex: 1 1 100%; }
+  .aliskanlik span { flex: 1; }
+  .hafta-isaret { flex: 1 1 100%; grid-template-columns: repeat(7, 1fr); }
+  #gun-buketi { border-radius: 18px 18px 0 0; width: 100%; }
+  .gokyuzu { height: 200px; }
+
+  /* Hafta: günler yan yana değil alt alta */
+  .hafta { grid-template-columns: 1fr; overflow: visible; }
+  .gun { grid-template-columns: 96px minmax(0, 1fr); gap: 0 10px; min-height: 0; border-left: 0; border-top: 1px solid var(--cizgi); padding: 12px 10px; }
+  .gun h3 { grid-row: 1 / span 20; padding: 0; }
+  .gun > :not(h3) { grid-column: 2; }
+  .gun > .ders + .ders { margin-top: 8px; }
+  .gun:first-child, .gun.bugun, .gun.bugun + .gun { border-top-color: transparent; }
+
+  /* Defterdeki kelime: yazı üstte, düğmeler altında */
+  #defter-liste .liste li { flex-wrap: wrap; gap: 0 4px; }
+  #defter-liste .liste li > .esnek { order: -1; flex-basis: 100%; }
+  #defter-liste .liste li > .kucuk { margin-left: auto; }
+  #defter-liste .liste li > .simge:first-child { margin-left: -12px; }
+
+  .koy { margin-inline: -18px; height: 110px; }
+  .sayim { padding: 14px 18px; gap: 16px; }
+  .sayim svg { width: 64px; }
+  .sayim strong { font-size: 1.2rem; }
+
+  /* Alttan açılan pencereler */
+  dialog { width: 100%; max-width: none; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+}
+dialog .ic { padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+#hizli-kelime { width: min(520px, 100%); border-radius: var(--kose-buyuk); }
+@media (max-width: 640px) { #hizli-kelime { width: 100%; border-radius: 18px 18px 0 0; } }
+#diger .ic { grid-template-columns: repeat(3, 1fr); }
+#diger button { display: grid; justify-items: center; gap: 4px; padding: 14px 4px; background: var(--acik); border-radius: var(--kose); font-weight: 650; font-size: .92rem; }
+#diger button[aria-current] { background: var(--yan-secili); color: var(--yan-secili-yazi); }
+#diger svg { width: 34px; height: 34px; }
