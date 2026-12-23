@@ -6,7 +6,9 @@ A study tracker where every finished session grows a flower. Runs on Windows and
 
 ![A flower growing while the timer runs](ekranlar/pomodoro.gif)
 
-[Promo video (65 seconds)](tanitim/Calisma-Bahcem-tanitim.mp4) · [Slides (PDF, Turkish)](tanitim/Calisma-Bahcem-sunum.pdf)
+https://github.com/user-attachments/assets/7f59596c-144e-4bc7-92dd-097a6a727bf7
+
+[Slides (PDF, Turkish)](tanitim/Calisma-Bahcem-sunum.pdf)
 
 ![Today page](ekranlar/bugun.png)
 

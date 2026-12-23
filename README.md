@@ -6,7 +6,9 @@ Biten her çalışmanın bir çiçek olduğu çalışma takipçisi. Windows ve A
 
 ![Pomodoro işlerken büyüyen çiçek](ekranlar/pomodoro.gif)
 
-[Tanıtım videosu (65 saniye)](tanitim/Calisma-Bahcem-tanitim.mp4) · [Sunum (PDF)](tanitim/Calisma-Bahcem-sunum.pdf)
+https://github.com/user-attachments/assets/7f59596c-144e-4bc7-92dd-097a6a727bf7
+
+[Sunum (PDF)](tanitim/Calisma-Bahcem-sunum.pdf)
 
 ![Bugün sayfası](ekranlar/bugun.png)
 
